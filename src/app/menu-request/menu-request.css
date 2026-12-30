@@ -1,0 +1,160 @@
+.top {
+  padding-block: clamp(32px, 4vw, 52px);
+  background: var(--blue);
+  color: #fff;
+}
+
+.top p {
+  margin-top: 12px;
+}
+
+.page {
+  padding-block: clamp(32px, 4vw, 56px) 72px;
+}
+
+fieldset {
+  max-width: 860px;
+  margin: 0 0 44px;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 16px;
+  padding: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr auto;
+  align-items: start;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 16px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background-color: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+textarea {
+  display: block;
+  resize: vertical;
+}
+
+select:disabled {
+  background-color: #eef1f7;
+  color: #56617a;
+}
+
+[aria-invalid='true'] {
+  border-color: var(--red);
+  box-shadow: inset 0 0 0 1px var(--red);
+}
+
+.error {
+  color: var(--red);
+  font-size: 15px;
+}
+
+.add,
+.remove {
+  min-height: 48px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--blue);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.add {
+  padding: 10px 20px;
+  background: var(--blue-pale);
+}
+
+.remove {
+  margin-top: 31px;
+  padding: 10px 4px;
+  text-decoration: underline;
+}
+
+.notice {
+  max-width: 60ch;
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-radius: 6px;
+  background: var(--blue-pale);
+}
+
+dl {
+  display: grid;
+  grid-template-columns: minmax(90px, auto) 1fr;
+  gap: 12px 28px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 28px 0 32px;
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.notes {
+  white-space: pre-line;
+}
+
+h1:focus {
+  outline: none;
+}
+
+@media (max-width: 640px) {
+  .row,
+  .details {
+    grid-template-columns: 1fr;
+  }
+
+  .row {
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #cfd7e8;
+  }
+
+  .remove {
+    justify-self: start;
+    margin-top: 0;
+  }
+}

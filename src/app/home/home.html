@@ -1,0 +1,35 @@
+<section class="hero">
+  <div class="intro">
+    <h1>Catering, cooked by {{ site.name }}</h1>
+    <p>Pick the dishes you want, tell us how many are coming, and we’ll take it from there.</p>
+    <a class="button" routerLink="/menu">Plan your menu</a>
+  </div>
+  <img [src]="hero.src" [alt]="hero.alt" />
+</section>
+
+<section class="services band" id="services">
+  <h2>What we do</h2>
+  <ul>
+    @for (service of services; track service.name) {
+      <li>
+        <h3>{{ service.name }}</h3>
+        <p>{{ service.description }}</p>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="gallery" aria-label="Our food">
+  @for (picture of gallery; track picture.src) {
+    <img [src]="picture.src" [alt]="picture.alt" />
+  }
+</section>
+
+<section class="contact band" id="contact">
+  <h2>Get in touch</h2>
+  <address>
+    <a [href]="phoneHref">{{ site.phone }}</a>
+    <a [href]="'mailto:' + site.email">{{ site.email }}</a>
+    <span>Serving {{ site.area }}</span>
+  </address>
+</section>

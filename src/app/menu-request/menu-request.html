@@ -1,0 +1,166 @@
+@if (request(); as r) {
+  <section class="page band">
+    <h1 #summaryHeading tabindex="-1">Your request, {{ r.name }}</h1>
+    <p class="notice">
+      This is a preview: online sending isn’t connected yet, so this hasn’t reached us. Please call
+      {{ site.phone }} or email {{ site.email }}.
+    </p>
+    <dl>
+      <dt>Dishes</dt>
+      <dd>
+        @for (d of r.dishes; track $index) {
+          <div>{{ d.dish }} ({{ d.category }})</div>
+        } @empty {
+          None chosen yet
+        }
+      </dd>
+      <dt>Guests</dt>
+      <dd>{{ r.guests }}</dd>
+      <dt>Email</dt>
+      <dd>{{ r.email }}</dd>
+      <dt>Phone</dt>
+      <dd>{{ r.phone }}</dd>
+      @if (r.notes.trim()) {
+        <dt>Questions/Requests</dt>
+        <dd class="notes">{{ r.notes }}</dd>
+      }
+    </dl>
+    <button class="button" type="button" (click)="edit()">Edit request</button>
+  </section>
+} @else {
+  <div class="top band">
+    <h1>Plan your menu</h1>
+    <p>Choose a category, then a dish. Add as many as you like. This is a sample menu for now.</p>
+  </div>
+
+  <form class="page band" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <fieldset formArrayName="dishes">
+      <legend>Your dishes</legend>
+      @for (row of rows; track row; let i = $index) {
+        <div class="row" [formGroupName]="i">
+          <div class="field">
+            <label [for]="'category-' + i">Category</label>
+            <select
+              [id]="'category-' + i"
+              formControlName="category"
+              (change)="categoryChanged(row)"
+            >
+              <option value="">Choose a category</option>
+              @for (category of menu; track category.name) {
+                <option [value]="category.name">{{ category.name }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label [for]="'dish-' + i">Dish</label>
+            <select
+              [id]="'dish-' + i"
+              formControlName="dish"
+              [attr.aria-invalid]="row.controls.dish.touched && row.controls.dish.invalid"
+              [attr.aria-describedby]="'dish-error-' + i"
+            >
+              <option value="">
+                {{ row.controls.category.value ? 'Choose a dish' : 'Pick a category first' }}
+              </option>
+              @for (dish of dishesFor(row); track dish) {
+                <option [value]="dish" [disabled]="isTaken(row, dish)">{{ dish }}</option>
+              }
+            </select>
+            <span class="error" [id]="'dish-error-' + i">
+              @if (row.controls.dish.touched && row.controls.dish.invalid) {
+                Choose a dish or remove this row.
+              }
+            </span>
+          </div>
+          <button
+            class="remove"
+            type="button"
+            [attr.aria-label]="'Remove dish ' + (i + 1)"
+            (click)="removeRow(i)"
+          >
+            Remove
+          </button>
+        </div>
+      }
+      <button class="add" id="add-dish" type="button" (click)="addRow()">Add another dish</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Your details</legend>
+      <div class="details">
+        <div class="field">
+          <label for="name">Name</label>
+          <input
+            id="name"
+            type="text"
+            autocomplete="name"
+            formControlName="name"
+            [attr.aria-invalid]="showError('name')"
+            aria-describedby="name-error"
+          />
+          <span class="error" id="name-error">
+            @if (showError('name')) {
+              Enter your name.
+            }
+          </span>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input
+            id="email"
+            type="email"
+            autocomplete="email"
+            formControlName="email"
+            [attr.aria-invalid]="showError('email')"
+            aria-describedby="email-error"
+          />
+          <span class="error" id="email-error">
+            @if (showError('email')) {
+              Enter an email like name&#64;example.com.
+            }
+          </span>
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input
+            id="phone"
+            type="tel"
+            autocomplete="tel"
+            formControlName="phone"
+            [attr.aria-invalid]="showError('phone')"
+            aria-describedby="phone-error"
+          />
+          <span class="error" id="phone-error">
+            @if (showError('phone')) {
+              Enter a phone number with area code.
+            }
+          </span>
+        </div>
+        <div class="field">
+          <label for="guests">Guest count</label>
+          <input
+            id="guests"
+            type="number"
+            min="1"
+            step="1"
+            inputmode="numeric"
+            formControlName="guests"
+            [attr.aria-invalid]="showError('guests')"
+            aria-describedby="guests-error"
+          />
+          <span class="error" id="guests-error">
+            @if (showError('guests')) {
+              Enter a whole number, 1 or more.
+            }
+          </span>
+        </div>
+        <div class="field wide">
+          <label for="notes">Questions/Requests (optional)</label>
+          <textarea id="notes" rows="5" formControlName="notes"></textarea>
+        </div>
+      </div>
+    </fieldset>
+
+    <button class="button" type="submit">Review request</button>
+  </form>
+}
